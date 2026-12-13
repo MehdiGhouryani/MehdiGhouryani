@@ -4,7 +4,8 @@ from pathlib import Path
 import math
 
 W,H,S=480,224,3
-N=100
+OUT_W,OUT_H=720,336
+N=120
 out=Path("dist"); out.mkdir(exist_ok=True)
 def render(i,dark):
     t=2*math.pi*i/N
@@ -27,12 +28,17 @@ def render(i,dark):
         c=mint if j%2==0 else purple
         line([(x-r,y),(x+r,y)],c,1.6);line([(x,y-r),(x,y+r)],c,1.6)
     # Desk and a cup of tea.
+    el((86,176,394,201),"#101826" if dark else "#f0dac5")
     rr((75,182,405,193),5,desk)
     rr((103,193,119,209),4,desk);rr((360,193,376,209),4,desk)
     el((309,171,365,183),"#26364a" if dark else "#d7b79d")
     rr((327,147,350,180),6,"#a5d9d2",ink,1.5)
     d.arc(b((344,152,360,171)),start=-90,end=90,fill=ink,width=round(2*S))
     el((329,148,348,153),"#93634d")
+    # A tiny paw-print on the mug.
+    el((335,164,343,170),"#568d89")
+    for dx,dy in ((-4,-3),(0,-5),(4,-3)):
+        el((337+dx,162+dy,340+dx,165+dy),"#568d89")
     for j in range(2):
         pts=[(336+j*8+2*math.sin(t*2+k*.4+j),143-k*1.7) for k in range(10)]
         line(pts,"#a8b8ca" if dark else "#c7a78f",1.1)
@@ -41,8 +47,9 @@ def render(i,dark):
     line(pts,ink,19);line(pts,shade,15)
     x,y=pts[-1];el((x-7,y-7,x+7,y+7),shade)
     # Body and cream chest.
-    el((142,112,235,182),fur,ink,2.4)
-    el((161,131,219,182),cream)
+    breath=1.3*math.sin(t*2)
+    el((142-breath,112,235+breath,182),fur,ink,2.4)
+    el((161-breath*.5,131,219+breath*.5,182),cream)
     bob=1.2*math.sin(t*2)
     cy=87+bob
     # Ears, head and little tufts.
@@ -57,13 +64,19 @@ def render(i,dark):
     for x in (181,190,199):
         line([(x,cy-31),(x,cy-23)],shade,3)
     # Eyes, double blink, blush, tiny nose and whiskers.
-    blink=abs(i-24)<3 or abs(i-76)<3
+    blink=min(abs(i/N-.24),abs(i/N-.76))
+    openness=.12+.88*min(1,blink/.035)
     for x in (165,212):
-        if blink:line([(x-5,cy-4),(x,cy-2),(x+5,cy-4)],ink,2.8)
+        mid=cy-3.5
+        if openness<.24:
+            line([(x-5,cy-4),(x,cy-2),(x+5,cy-4)],ink,2.5)
         else:
-            el((x-5,cy-10,x+5,cy+3),ink)
-            el((x-2,cy-8,x+1,cy-5),"#ffffff")
+            el((x-5.5,mid-7*openness,x+5.5,mid+7*openness),ink)
+            el((x-2,mid-4.6*openness,x+1,mid-1.6*openness),"#ffffff")
+            if openness>.85:el((x+2,mid+1,x+3.3,mid+2.3),"#dce9f5")
     el((150,cy+7,163,cy+13),pink);el((215,cy+7,228,cy+13),pink)
+    for x in (154,219):
+        line([(x,cy+9),(x+1,cy+11)],"#f6d1c6",1)
     poly([(185,cy+8),(193,cy+8),(189,cy+13)],ink)
     line([(189,cy+13),(189,cy+17),(184,cy+19),(180,cy+16)],ink,1.5)
     line([(189,cy+17),(194,cy+19),(198,cy+16)],ink,1.5)
@@ -77,7 +90,8 @@ def render(i,dark):
         yy=113+j*8
         end=length*(.65+.35*(.5+.5*math.sin(t*2+j*1.5)))
         rr((230,yy,230+end,yy+3),1.5,color)
-    if i%20<10:rr((230+39,145,232+39,151),1,mint)
+    if i%24<12:rr((230+39,145,232+39,151),1,mint)
+    el((296,106,299,109),"#a5b9d1")
     rr((205,163,318,177),5,"#778ca7",ink,1.6)
     rr((241,166,282,170),2,"#aabbd0")
     # Alternating typing paws, in front of keyboard.
@@ -86,25 +100,28 @@ def render(i,dark):
         el((x-9,y-7,x+10,y+6),cream,ink,1.5)
         line([(x+2,y+1),(x+2,y+4)],shade,1)
     # A small floating heart, periodically appearing beside the cat.
-    v=(i%50)/50
-    if .1<v<.85:
-        x=251+5*math.sin(v*math.pi);y=66-19*v
+    v=(i%60)/60
+    if .08<v<.92:
+        x=252+5*math.sin(v*math.pi);y=67-25*v
+        z=math.sin(math.pi*(v-.08)/.84)**.55
         c=pink
-        el((x-6,y-5,x,y+2),c);el((x,y-5,x+6,y+2),c)
-        poly([(x-6,y-1),(x+6,y-1),(x,y+8)],c)
-    return im.resize((W,H),Image.Resampling.LANCZOS)
+        el((x-6*z,y-5*z,x,y+2*z),c);el((x,y-5*z,x+6*z,y+2*z),c)
+        poly([(x-6*z,y-1*z),(x+6*z,y-1*z),(x,y+8*z)],c)
+    return im.resize((OUT_W,OUT_H),Image.Resampling.LANCZOS)
 
 for dark in (False,True):
     frames=[render(i,dark) for i in range(N)]
     # A shared palette avoids distracting color flicker.
-    atlas=Image.new("RGB",(W,H*10))
-    for j in range(10):atlas.paste(frames[j*10],(0,j*H))
+    atlas=Image.new("RGB",(OUT_W,OUT_H*12))
+    for j in range(12):atlas.paste(frames[j*10],(0,j*OUT_H))
     palette=atlas.quantize(colors=256,method=Image.Quantize.MEDIANCUT)
     frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
     path=out/("coding-cat-dark.gif" if dark else "coding-cat.gif")
-    frames[0].save(path,save_all=True,append_images=frames[1:],duration=60,loop=0,optimize=True,disposal=2)
+    frames[0].save(path,save_all=True,append_images=frames[1:],duration=50,loop=0,optimize=True,disposal=1)
     with Image.open(path) as im:
-        assert im.is_animated and im.n_frames>=90
+        assert im.is_animated and im.n_frames>=110 and im.size==(OUT_W,OUT_H)
+        assert im.info.get("loop")==0
+        assert path.stat().st_size<3_000_000
         im.seek(0); first=im.convert("RGB").tobytes()
         im.seek(25); assert first!=im.convert("RGB").tobytes()
         print(path,im.size,im.n_frames,"frames; verified motion; bytes",path.stat().st_size)
