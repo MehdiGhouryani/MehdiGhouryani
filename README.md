@@ -27,9 +27,9 @@ Python, Django, HTML, CSS, MATLAB, Proteus, MQL5, signal processing and Telegram
 ## Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph.svg">
-  <img alt="Animated Pac-Man playing through my GitHub contributions" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph.svg?v=4">
+  <img alt="Animated Pac-Man playing through my GitHub contributions" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph.svg?v=4" width="100%">
 </picture>
 
 ## Contact
