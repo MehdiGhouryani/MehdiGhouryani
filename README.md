@@ -2,6 +2,13 @@
 
 Biomedical Engineering | AI & Machine Learning | Software Development | Research & Open Source
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/coding-cat-dark.gif">
+    <img alt="A little animated coding cat with a laptop and tea" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/coding-cat.gif" width="400">
+  </picture>
+</p>
+
 ## Areas of interest
 
 - Medical AI, biomedical signal processing and computational research
@@ -23,14 +30,6 @@ Biomedical Engineering | AI & Machine Learning | Software Development | Research
 ## Technical skills
 
 Python, Django, HTML, CSS, MATLAB, Proteus, MQL5, signal processing and Telegram bot development.
-
-## Contributions
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-live-dark.gif">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-live.gif">
-  <img alt="Animated Pac-Man playing through my GitHub contributions" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-live.gif" width="100%">
-</picture>
 
 ## Contact
 
