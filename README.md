@@ -1,33 +1,24 @@
 # Mehdi Ghouryani
 
-Biomedical Engineering | AI & Machine Learning | Software Development | Research & Open Source
+Biomedical Engineering · AI & Machine Learning · Software Development
+
+I work on medical AI, signal processing, scientific software and open-source tools.
 
 <p align="center">
   <img src="assets/rainy-night-coding.gif" alt="Animated pixel art of a programmer and a cat on a rainy night" width="544">
 </p>
 
-## Areas of interest
+### Selected projects
 
-- Medical AI, biomedical signal processing and computational research
-- Machine learning and scientific software
-- Web and application development
-- Automation and open-source tools
+- [SAM-TTA Reliability](https://github.com/MehdiGhouryani/sam-tta-reliability) — Medical image segmentation
+- [EEG MWL](https://github.com/MehdiGhouryani/EEG_MWL) — Mental workload estimation from EEG
+- [Human Origins](https://github.com/MehdiGhouryani/Human-Origins) — Interactive human evolution atlas
+- [Math Adventure](https://github.com/MehdiGhouryani/Math_Adventure) — Mathematics learning for children
+- [Memeland](https://github.com/MehdiGhouryani/Memeland_website) — Web platform development
+- [BME Telegram Bot](https://github.com/MehdiGhouryani/bme_bot_telegram) — Biomedical engineering and automation
 
-## Selected projects
+### Tools
 
-| Project | Focus |
-| --- | --- |
-| [SAM-TTA Reliability](https://github.com/MehdiGhouryani/sam-tta-reliability) | Reliable test-time adaptation for medical image segmentation |
-| [EEG MWL](https://github.com/MehdiGhouryani/EEG_MWL) | EEG-based mental workload estimation |
-| [Human Origins](https://github.com/MehdiGhouryani/Human-Origins) | Interactive educational content on human evolution |
-| [Math Adventure](https://github.com/MehdiGhouryani/Math_Adventure) | Interactive mathematics learning for children |
-| [Memeland](https://github.com/MehdiGhouryani/Memeland_website) | Web platform development |
-| [BME Telegram Bot](https://github.com/MehdiGhouryani/bme_bot_telegram) | Telegram bot development and automation |
-
-## Technical skills
-
-Python, Django, HTML, CSS, MATLAB, Proteus, MQL5, signal processing and Telegram bot development.
-
-## Contact
+Python · Django · MATLAB · HTML/CSS · Proteus · MQL5
 
 [Email](mailto:MehdiGHouryani@gmail.com) · [Telegram](https://t.me/M_ehdi_w)
