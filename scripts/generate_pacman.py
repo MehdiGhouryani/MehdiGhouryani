@@ -15,8 +15,9 @@ req = urllib.request.Request("https://github.com/users/"+user+"/contributions", 
 parser = Calendar()
 with urllib.request.urlopen(req, timeout=30) as response:
     parser.feed(response.read().decode())
-if len(parser.days) < 300 or not any(parser.days.values()):
-    raise RuntimeError("No usable public contribution calendar; refusing to publish static graph")
+if len(parser.days) < 300:
+    raise RuntimeError("Incomplete public contribution calendar")
+# A valid empty calendar must still animate, without inventing activity.
 start = min(parser.days)
 start -= datetime.timedelta(days=(start.weekday()+1)%7)
 cells = []
@@ -27,7 +28,7 @@ cols = max(x for x,y,l in cells)+1
 active = [(x,y) for x,y,l in cells if l]
 route = [(x,y) for x in range(cols) for y in (range(7) if x%2==0 else range(6,-1,-1))]
 # Visit the real calendar in a continuous arcade-style sweep.
-dur = max(20,len(route)*.10)
+dur = max(12,len(route)*.065)
 positions = {p:i for i,p in enumerate(route)}
 points = ";".join(f"{x*16+12},{y*16+12}" for x,y in route)
 out = pathlib.Path("dist")
