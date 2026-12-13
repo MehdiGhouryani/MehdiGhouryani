@@ -3,11 +3,7 @@
 Biomedical Engineering | AI & Machine Learning | Software Development | Research & Open Source
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/black-coding-cat-v4-dark.gif">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/black-coding-cat-v4-light.gif">
-    <img alt="Animated black coding cat with emerald eyes" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/black-coding-cat-v4-dark.gif" width="400">
-  </picture>
+  <img src="assets/rainy-night-coding.gif" alt="Animated pixel art of a programmer and a cat on a rainy night" width="544">
 </p>
 
 ## Areas of interest
