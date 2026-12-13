@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/pacman.yml', 'README.md']
+    paths: ['.github/workflows/pacman.yml', 'README.md', 'scripts/generate_pacman.py']
 permissions:
   contents: read
 concurrency:
