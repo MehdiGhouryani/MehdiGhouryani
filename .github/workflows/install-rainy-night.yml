@@ -1,0 +1,48 @@
+name: Install rainy night profile GIF
+on:
+  push:
+    branches: [main]
+    paths: ['assets/rainy-night-coding.gif']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profile-rainy-night
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate image and update profile
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import re
+          p = Path("assets/rainy-night-coding.gif")
+          with Image.open(p) as im:
+              assert im.format == "GIF" and im.is_animated
+              assert im.n_frames >= 2 and im.info.get("loop") == 0
+              assert abs(im.width / im.height - 16 / 9) < 0.03
+              assert p.stat().st_size <= 3_000_000
+          readme = Path("README.md")
+          old = readme.read_text()
+          block = '<p align="center">\n  <img src="assets/rainy-night-coding.gif" alt="Animated pixel art of a programmer and a cat on a rainy night" width="544">\n</p>'
+          if block not in old:
+              new, count = re.subn(r'<p align="center">\s*<picture>[\s\S]*?black-coding-cat-v4[\s\S]*?</picture>\s*</p>', block, old, count=1)
+              if count != 1:
+                  raise RuntimeError("Existing profile animation not found; README left unchanged")
+              readme.write_text(new)
+          PY
+      - name: Commit profile image reference
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Display rainy night coding GIF on profile"
+            git push origin HEAD:main
+          fi
