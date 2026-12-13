@@ -2,6 +2,10 @@
 
 Biomedical Engineering | AI & Machine Learning | Software Development | Research & Open Source
 
+<p align="center">
+  <img src="assets/biomedical-robot.svg" width="320" alt="Animated biomedical coding robot" />
+</p>
+
 ## Areas of interest
 
 - Medical AI, biomedical signal processing and computational research
