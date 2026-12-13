@@ -1,0 +1,110 @@
+"""Render an original, self-contained looping coding-cat GIF."""
+from PIL import Image, ImageDraw
+from pathlib import Path
+import math
+
+W,H,S=480,224,3
+N=100
+out=Path("dist"); out.mkdir(exist_ok=True)
+def render(i,dark):
+    t=2*math.pi*i/N
+    bg="#141c2b" if dark else "#fff8ee"
+    desk="#31445c" if dark else "#e7c5aa"
+    ink="#33415b"
+    fur="#f6c994"; cream="#fff0d4"; shade="#dca575"
+    pink="#eaa3a0"; mint="#8be0c4"; purple="#b6a6ec"
+    im=Image.new("RGB",(W*S,H*S),bg)
+    d=ImageDraw.Draw(im)
+    def b(a):return tuple(round(v*S) for v in a)
+    def rr(a,r,fill,outline=None,w=2):d.rounded_rectangle(b(a),radius=round(r*S),fill=fill,outline=outline,width=round(w*S))
+    def el(a,fill,outline=None,w=2):d.ellipse(b(a),fill=fill,outline=outline,width=round(w*S))
+    def line(p,fill,w=2):d.line([b(x) for x in p],fill=fill,width=round(w*S),joint="curve")
+    def poly(p,fill):d.polygon([b(x) for x in p],fill=fill)
+    # Soft geometric backdrop; tiny twinkling stars, no text.
+    el((119,7,351,212),"#202d40" if dark else "#f7e6d6")
+    for j,(x,y) in enumerate([(74,62),(389,51),(410,104),(110,28),(345,24)]):
+        r=2+2*(.5+.5*math.sin(t*2+j))
+        c=mint if j%2==0 else purple
+        line([(x-r,y),(x+r,y)],c,1.6);line([(x,y-r),(x,y+r)],c,1.6)
+    # Desk and a cup of tea.
+    rr((75,182,405,193),5,desk)
+    rr((103,193,119,209),4,desk);rr((360,193,376,209),4,desk)
+    el((309,171,365,183),"#26364a" if dark else "#d7b79d")
+    rr((327,147,350,180),6,"#a5d9d2",ink,1.5)
+    d.arc(b((344,152,360,171)),start=-90,end=90,fill=ink,width=round(2*S))
+    el((329,148,348,153),"#93634d")
+    for j in range(2):
+        pts=[(336+j*8+2*math.sin(t*2+k*.4+j),143-k*1.7) for k in range(10)]
+        line(pts,"#a8b8ca" if dark else "#c7a78f",1.1)
+    # Curving, softly swishing tail.
+    pts=[(155-37*math.sin(k/18*math.pi/2),169-30*math.sin(k/18*math.pi)+7*math.sin(t+k*.10)*k/18) for k in range(19)]
+    line(pts,ink,19);line(pts,shade,15)
+    x,y=pts[-1];el((x-7,y-7,x+7,y+7),shade)
+    # Body and cream chest.
+    el((142,112,235,182),fur,ink,2.4)
+    el((161,131,219,182),cream)
+    bob=1.2*math.sin(t*2)
+    cy=87+bob
+    # Ears, head and little tufts.
+    poly([(140,cy-8),(145,cy-48),(175,cy-26)],ink)
+    poly([(144,cy-11),(148,cy-41),(171,cy-25)],fur)
+    poly([(149,cy-15),(151,cy-32),(163,cy-23)],pink)
+    poly([(204,cy-27),(232,cy-48),(240,cy-6)],ink)
+    poly([(209,cy-25),(229,cy-41),(236,cy-10)],fur)
+    poly([(218,cy-23),(228,cy-32),(232,cy-16)],pink)
+    el((136,cy-34,242,cy+40),fur,ink,2.4)
+    el((157,cy+2,221,cy+36),cream)
+    for x in (181,190,199):
+        line([(x,cy-31),(x,cy-23)],shade,3)
+    # Eyes, double blink, blush, tiny nose and whiskers.
+    blink=abs(i-24)<3 or abs(i-76)<3
+    for x in (165,212):
+        if blink:line([(x-5,cy-4),(x,cy-2),(x+5,cy-4)],ink,2.8)
+        else:
+            el((x-5,cy-10,x+5,cy+3),ink)
+            el((x-2,cy-8,x+1,cy-5),"#ffffff")
+    el((150,cy+7,163,cy+13),pink);el((215,cy+7,228,cy+13),pink)
+    poly([(185,cy+8),(193,cy+8),(189,cy+13)],ink)
+    line([(189,cy+13),(189,cy+17),(184,cy+19),(180,cy+16)],ink,1.5)
+    line([(189,cy+17),(194,cy+19),(198,cy+16)],ink,1.5)
+    for a in (-1,1):
+        x=144 if a==-1 else 234
+        for k in range(2):line([(x,cy+10+k*5),(x+a*12,cy+7+k*7)],ink,1.2)
+    # Laptop, with a softly glowing screen and animated code strokes.
+    rr((215,99,310,164),8,ink)
+    rr((219,103,306,160),5,"#20334c")
+    for j,(length,color) in enumerate([(43,mint),(61,purple),(32,"#ffd18c"),(51,mint),(39,purple)]):
+        yy=113+j*8
+        end=length*(.65+.35*(.5+.5*math.sin(t*2+j*1.5)))
+        rr((230,yy,230+end,yy+3),1.5,color)
+    if i%20<10:rr((230+39,145,232+39,151),1,mint)
+    rr((205,163,318,177),5,"#778ca7",ink,1.6)
+    rr((241,166,282,170),2,"#aabbd0")
+    # Alternating typing paws, in front of keyboard.
+    for j,x in enumerate((211,235)):
+        y=162+2.8*math.sin(t*8+j*math.pi)
+        el((x-9,y-7,x+10,y+6),cream,ink,1.5)
+        line([(x+2,y+1),(x+2,y+4)],shade,1)
+    # A small floating heart, periodically appearing beside the cat.
+    v=(i%50)/50
+    if .1<v<.85:
+        x=251+5*math.sin(v*math.pi);y=66-19*v
+        c=pink
+        el((x-6,y-5,x,y+2),c);el((x,y-5,x+6,y+2),c)
+        poly([(x-6,y-1),(x+6,y-1),(x,y+8)],c)
+    return im.resize((W,H),Image.Resampling.LANCZOS)
+
+for dark in (False,True):
+    frames=[render(i,dark) for i in range(N)]
+    # A shared palette avoids distracting color flicker.
+    atlas=Image.new("RGB",(W,H*10))
+    for j in range(10):atlas.paste(frames[j*10],(0,j*H))
+    palette=atlas.quantize(colors=256,method=Image.Quantize.MEDIANCUT)
+    frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
+    path=out/("coding-cat-dark.gif" if dark else "coding-cat.gif")
+    frames[0].save(path,save_all=True,append_images=frames[1:],duration=60,loop=0,optimize=True,disposal=2)
+    with Image.open(path) as im:
+        assert im.is_animated and im.n_frames>=90
+        im.seek(0); first=im.convert("RGB").tobytes()
+        im.seek(25); assert first!=im.convert("RGB").tobytes()
+        print(path,im.size,im.n_frames,"frames; verified motion; bytes",path.stat().st_size)
