@@ -1,20 +1,29 @@
+# Mehdi Ghouryani
 
+Biomedical Engineering | AI & Machine Learning | Software Development | Research & Open Source
 
-**Core Skills**
-- Python & Django
-- HTML & CSS
-- MQL5 (MetaTrader)
-- Telegram Bot Development
+## Areas of interest
 
-**Additional Experience**
-- MATLAB & Proteus
-- Signal Processing
+- Medical AI, biomedical signal processing and computational research
+- Machine learning and scientific software
+- Web and application development
+- Automation and open-source tools
 
-**Interests**
-- Web Development
-- Algorithmic Trading
-- Automation
+## Selected projects
 
-**Contact**
-- Telegram: [@M_ehdi_w](https://t.me/M_ehdi_w)
-- Email: MehdiGHouryani@gmail.com
+| Project | Focus |
+| --- | --- |
+| [SAM-TTA Reliability](https://github.com/MehdiGhouryani/sam-tta-reliability) | Reliable test-time adaptation for medical image segmentation |
+| [EEG MWL](https://github.com/MehdiGhouryani/EEG_MWL) | EEG-based mental workload estimation |
+| [Human Origins](https://github.com/MehdiGhouryani/Human-Origins) | Interactive educational content on human evolution |
+| [Math Adventure](https://github.com/MehdiGhouryani/Math_Adventure) | Interactive mathematics learning for children |
+| [Memeland](https://github.com/MehdiGhouryani/Memeland_website) | Web platform development |
+| [BME Telegram Bot](https://github.com/MehdiGhouryani/bme_bot_telegram) | Telegram bot development and automation |
+
+## Technical skills
+
+Python, Django, HTML, CSS, MATLAB, Proteus, MQL5, signal processing and Telegram bot development.
+
+## Contact
+
+[Email](mailto:MehdiGHouryani@gmail.com) · [Telegram](https://t.me/M_ehdi_w)
