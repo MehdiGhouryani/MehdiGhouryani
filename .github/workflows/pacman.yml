@@ -5,39 +5,26 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/pacman.yml', 'README.md', 'scripts/generate_pacman.py']
+    paths: ['.github/workflows/pacman.yml', 'scripts/generate_pacman_gif.py']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: pacman-graph
   cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Generate animated graph
-        uses: abozanona/pacman-contribution-graph@main
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          games: pacman
-          player_style: aggressive
-          hide_month_labels: 'true'
-      - name: Reject static frames and generate fallback if needed
+      - name: Install GIF renderer
+        run: python3 -m pip install Pillow
+      - name: Render and verify animated GIFs
         env:
           PROFILE_USER: ${{ github.repository_owner }}
-        run: |
-          if ! grep -Eq '<frames>[1-9][0-9]*</frames>' dist/pacman-contribution-graph.svg || ! grep -Eq '<frames>[1-9][0-9]*</frames>' dist/pacman-contribution-graph-dark.svg; then
-            python3 scripts/generate_pacman.py
-          fi
-          for f in dist/pacman-contribution-graph*.svg; do
-            test -s "$f"
-            grep -q 'animateTransform' "$f"
-          done
-      - name: Publish SVGs
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate_pacman_gif.py
+      - name: Publish verified images
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
