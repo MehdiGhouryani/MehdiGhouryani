@@ -128,7 +128,7 @@ for dark in (False,True):
     for j in range(12):atlas.paste(frames[j*10],(0,j*OUT_H))
     palette=atlas.quantize(colors=256,method=Image.Quantize.MEDIANCUT)
     frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
-    path=out/("coding-cat-dark.gif" if dark else "coding-cat.gif")
+    path=out/("black-coding-cat-v4-dark.gif" if dark else "black-coding-cat-v4-light.gif")
     frames[0].save(path,save_all=True,append_images=frames[1:],duration=50,loop=0,optimize=True,disposal=1)
     with Image.open(path) as im:
         assert im.is_animated and im.n_frames>=110 and im.size==(OUT_W,OUT_H)
