@@ -4,8 +4,9 @@ Biomedical Engineering | AI & Machine Learning | Software Development | Research
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/coding-cat-dark.gif?v=4">
-    <img alt="A little animated coding cat with a laptop and tea" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/coding-cat.gif?v=4" width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/black-coding-cat-v4-dark.gif">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/black-coding-cat-v4-light.gif">
+    <img alt="Animated black coding cat with emerald eyes" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/black-coding-cat-v4-dark.gif" width="400">
   </picture>
 </p>
 
