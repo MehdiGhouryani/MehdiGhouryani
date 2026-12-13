@@ -2,10 +2,6 @@
 
 Biomedical Engineering | AI & Machine Learning | Software Development | Research & Open Source
 
-<p align="center">
-  <img src="assets/biomedical-robot.svg" width="320" alt="Animated biomedical coding robot" />
-</p>
-
 ## Areas of interest
 
 - Medical AI, biomedical signal processing and computational research
@@ -27,6 +23,14 @@ Biomedical Engineering | AI & Machine Learning | Software Development | Research
 ## Technical skills
 
 Python, Django, HTML, CSS, MATLAB, Proteus, MQL5, signal processing and Telegram bot development.
+
+## Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph.svg">
+  <img alt="Animated Pac-Man playing through my GitHub contributions" src="https://raw.githubusercontent.com/MehdiGhouryani/MehdiGhouryani/output/pacman-contribution-graph.svg" width="100%">
+</picture>
 
 ## Contact
 
