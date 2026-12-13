@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - name: Generate animated graph
         uses: abozanona/pacman-contribution-graph@main
         with:
@@ -25,10 +26,17 @@ jobs:
           games: pacman
           player_style: aggressive
           hide_month_labels: 'true'
-      - name: Validate both themes
+      - name: Reject static frames and generate fallback if needed
+        env:
+          PROFILE_USER: ${{ github.repository_owner }}
         run: |
-          test -s dist/pacman-contribution-graph.svg
-          test -s dist/pacman-contribution-graph-dark.svg
+          if ! grep -Eq '<frames>[1-9][0-9]*</frames>' dist/pacman-contribution-graph.svg || ! grep -Eq '<frames>[1-9][0-9]*</frames>' dist/pacman-contribution-graph-dark.svg; then
+            python3 scripts/generate_pacman.py
+          fi
+          for f in dist/pacman-contribution-graph*.svg; do
+            test -s "$f"
+            grep -q 'animateTransform' "$f"
+          done
       - name: Publish SVGs
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
